@@ -6,25 +6,26 @@
   <title>@emygr1984 · Hub de Directos</title>
   <style>
     :root {
-      --bg: #0b0d14;
-      --bg-grad: radial-gradient(circle at top, #181c2e 0%, #0b0d14 55%);
-      --card: #141824;
-      --card-hover: #1b2030;
-      --border: #242a3d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #07050d;
+      --bg-grad: radial-gradient(circle at 18% 0%, #24103a 0%, #0d0818 48%, #07050d 100%);
+      --card: #120e1d;
+      --card-hover: #191329;
+      --border: #2a2142;
+      --text: #f8fafc;
+      --muted: #9b92b5;
       --live: #ef4444;
       --live-glow: rgba(239, 68, 68, 0.35);
-      --accent: #6366f1;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.22);
       --ok: #22c55e;
     }
+    html { font-size: 18px; }
+    @media (max-width: 640px) { html { font-size: 16.5px; } }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg-grad);
       background-color: var(--bg);
-      background-size: cover;
-      background-position: center;
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
@@ -33,113 +34,249 @@
       line-height: 1.5;
     }
     header {
-      max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 20px 12px;
+      max-width: 1320px; width: 100%; margin: 0 auto; padding: 26px 28px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .avatar {
-      width: 48px; height: 48px; border-radius: 14px;
+      width: 58px; height: 58px; border-radius: 15px;
       background: #000;
       border: 1px solid var(--border);
       overflow: hidden;
-      display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
       flex-shrink: 0;
     }
     .avatar img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
       display: block;
     }
-    .brand-text h1 { font-size: 1.15rem; font-weight: 700; }
-    .brand-text span { font-size: 0.85rem; color: var(--muted); }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-text h1 .accent-year { color: #a855f7; }
+    .brand-text span { font-size: 0.84rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .status-pill-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .status-pill-btn.is-live {
+      background: rgba(239, 68, 68, 0.16); color: #ff7a7a; border-color: rgba(239, 68, 68, 0.5);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
+    .status-pill-btn.is-live .dot { background: var(--live); box-shadow: 0 0 10px var(--live); animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
     .lock-btn {
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-      overflow: hidden; padding: 4px;
+      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      overflow: hidden; padding: 5px;
     }
-    .lock-btn:hover { border-color: #0072ce; background: var(--card-hover); transform: scale(1.03); }
-    .lock-btn img {
-      width: 100%; height: 100%; object-fit: contain;
+    .lock-btn:hover { border-color: #a855f7; background: var(--card-hover); transform: scale(1.03); }
+    .lock-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+    main { max-width: 1320px; width: 100%; margin: 0 auto; padding: 18px 28px 48px; flex: 1; }
+
+    /* Banner en directo (solo cuando live === true) */
+    .live-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 36px var(--live-glow); border-radius: 16px;
+      padding: 16px 20px; margin-bottom: 18px;
     }
-    main { max-width: 960px; width: 100%; margin: 0 auto; padding: 12px 20px 40px; flex: 1; }
-    .status-card {
-      background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); border-radius: 20px;
-      padding: 32px 24px; text-align: center; margin-bottom: 24px;
+    .live-banner.visible { display: flex; }
+    .live-banner-title { font-size: 1.15rem; font-weight: 800; }
+    .live-banner-meta { font-size: 0.86rem; color: #fca5a5; }
+    .live-banner-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-watch {
+      background: var(--live); color: #fff; text-decoration: none;
+      padding: 9px 15px; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
     }
-    .status-card.is-live { border-color: rgba(239, 68, 68, 0.6); box-shadow: 0 0 40px var(--live-glow); }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      background: #1f2436; color: var(--muted); margin-bottom: 16px;
+    .btn-toggle-preview {
+      background: #1a1329; color: var(--text); border: 1px solid var(--border);
+      padding: 9px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
-    .status-card.is-live .badge {
-      background: rgba(239, 68, 68, 0.16); color: #ff6b6b; border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; }
-    .status-card.is-live .dot { background: var(--live); box-shadow: 0 0 12px var(--live); animation: pulse 1.4s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
-    .status-title { font-size: clamp(1.45rem, 3.5vw, 2rem); font-weight: 800; margin-bottom: 8px; }
-    .status-sub { color: var(--muted); font-size: 0.98rem; max-width: 560px; margin: 0 auto 20px; }
-    .category-pill {
-      display: inline-block; padding: 4px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-      background: rgba(99, 102, 241, 0.18); color: #a5b4fc; margin-bottom: 12px;
-    }
-    .countdown {
-      display: inline-flex; gap: 12px; background: #0e111b; border: 1px solid var(--border);
-      padding: 12px 20px; border-radius: 14px;
-    }
-    .cd-box { min-width: 54px; }
-    .cd-num { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .cd-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+    /* Previsualización Twitch */
     .preview-wrap { margin-bottom: 24px; display: none; }
     .preview-wrap.visible { display: block; }
     .preview-card {
-      background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); border-radius: 18px; padding: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
     }
     .preview-frame-box {
-      aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; overflow: hidden; background: #0d1019;
+      aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; overflow: hidden; background: #09070f;
     }
     .preview-footer {
       margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 0.86rem; color: var(--muted);
     }
-    .preview-footer a { color: #c7d2fe; text-decoration: none; font-weight: 600; }
+    .preview-footer a { color: #c4b5fd; text-decoration: none; font-weight: 600; }
     .preview-footer a:hover { text-decoration: underline; }
+
+    /* Secciones principales: Canales de directo y Redes en GRANDE */
+    .hero-links-section { margin-bottom: 36px; }
     .section-title {
-      font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--muted); margin-bottom: 14px;
+      font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #c4b5fd; margin-bottom: 16px;
     }
-    .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+    .platforms {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px;
+      margin-bottom: 24px;
+    }
     .platform-card {
-      background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
-      text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 10px;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      background: linear-gradient(160deg, #17102a 0%, #110c1d 100%);
+      border: 1px solid #352757; border-radius: 18px; padding: 30px 22px;
+      text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
-    .platform-card:hover { transform: translateY(-3px); background: var(--card-hover); border-color: var(--accent); }
-    .platform-name { font-weight: 700; font-size: 0.98rem; }
-    .platform-handle { font-size: 0.8rem; color: var(--muted); }
-    .socials-wrap { margin-top: 26px; }
-    .socials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+    .platform-card:hover {
+      transform: translateY(-4px); background: var(--card-hover); border-color: #a855f7;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.25);
+    }
+    .platform-name { font-weight: 900; font-size: 1.38rem; letter-spacing: 0.02em; }
+    .platform-handle { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+
+    .socials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
     .social-card {
-      background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-      text-decoration: none; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 10px;
-      font-weight: 700; font-size: 0.95rem;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      background: var(--card); border: 1px solid #352757; border-radius: 16px; padding: 22px 20px;
+      text-decoration: none; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-weight: 800; font-size: 1.12rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
-    .social-card:hover { transform: translateY(-3px); background: var(--card-hover); }
-    .social-card.telegram:hover { border-color: #229ed9; }
-    .social-card.discord:hover { border-color: #5865f2; }
-    .social-card.x-net:hover { border-color: #e2e8f0; }
-    .social-icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .social-card:hover {
+      transform: translateY(-3px); background: var(--card-hover); border-color: #a855f7;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.2);
+    }
+    .social-icon { width: 26px; height: 26px; flex-shrink: 0; }
+
+    /* Cabecera estilo "01 / EXPLORA · TU PRÓXIMA NOCHE DE JUEGO" */
+    .explore-section {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .explore-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #a855f7; margin-bottom: 4px;
+    }
+    .explore-title {
+      font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 900; letter-spacing: 0.01em;
+      text-transform: uppercase; line-height: 1.08;
+    }
+    .filter-tabs {
+      display: inline-flex; background: #0e0a18; border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; gap: 2px;
+    }
+    .filter-tab {
+      background: transparent; border: none; color: var(--muted);
+      padding: 9px 18px; border-radius: 7px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .filter-tab.active { background: #261b40; color: var(--text); }
+
+    /* Layout principal: lista izquierda + tarjeta "Siguiente sesión" derecha */
+    .night-grid {
+      display: grid; grid-template-columns: 1.7fr 1.05fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 860px) {
+      .night-grid { grid-template-columns: 1fr; }
+    }
+
+    .session-list { display: flex; flex-direction: column; gap: 12px; }
+    .session-row {
+      display: grid; grid-template-columns: 156px 1fr;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer; text-align: left; width: 100%; color: var(--text);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .session-row:hover { transform: translateY(-2px); background: var(--card-hover); border-color: #5b3fa6; }
+    .session-row.selected { border-color: #a855f7; box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.35); }
+    .session-row.hidden-tab { display: none; }
+    @media (max-width: 540px) {
+      .session-row { grid-template-columns: 1fr; }
+    }
+    .session-thumb {
+      padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between;
+      border-right: 1px solid rgba(255,255,255,0.06); min-height: 138px;
+    }
+    .session-thumb.purple { background: linear-gradient(160deg, #4c1d95 0%, #241247 100%); }
+    .session-thumb.amber { background: linear-gradient(160deg, #5c3a14 0%, #24190c 100%); }
+    .session-thumb.teal { background: linear-gradient(160deg, #134e4a 0%, #0b2426 100%); }
+    .thumb-tag { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .thumb-code { font-size: 1.85rem; font-weight: 900; letter-spacing: 0.03em; line-height: 1.1; }
+    .thumb-sub { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+    .session-body {
+      padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      position: relative;
+    }
+    .session-meta {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #c4b5fd;
+    }
+    .session-title {
+      font-size: 1.32rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+      padding-right: 24px;
+    }
+    .session-desc { font-size: 0.88rem; color: var(--muted); }
+    .session-arrow {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      color: #a855f7; font-size: 1.05rem; font-weight: 700;
+    }
+
+    /* Tarjeta lateral "Siguiente sesión" */
+    .next-card {
+      background: linear-gradient(180deg, #1d1033 0%, #120d1e 100%);
+      border: 1px solid #6d28d9; border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .next-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #c084fc; }
+    .next-title { font-size: 1.85rem; font-weight: 900; text-transform: uppercase; line-height: 1.12; }
+    .next-desc { font-size: 0.9rem; color: #cbd5e1; }
+    .next-meta {
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem;
+    }
+    .next-meta-row { display: flex; justify-content: space-between; gap: 10px; }
+    .next-meta-key { color: var(--muted); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.08em; font-weight: 700; }
+    .next-meta-val { font-weight: 700; text-align: right; }
+    .reminder-btn {
+      width: 100%; padding: 15px 18px; border-radius: 12px;
+      background: #23163d; border: 1px solid #7c3aed; color: #f8fafc;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .reminder-btn:hover { background: #311f54; }
+    .reminder-btn.saved { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #86efac; }
+    .reminder-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: -6px; }
+    .countdown-inline {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0b0813; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; font-size: 0.8rem; color: var(--muted);
+    }
+    .countdown-inline strong { color: var(--text); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+
+    /* Footer estilo referencia */
     footer {
-      max-width: 960px; width: 100%; margin: 0 auto; padding: 16px 20px 28px;
-      display: flex; justify-content: center; align-items: center; font-size: 0.82rem; color: var(--muted);
-      border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
+      max-width: 1320px; width: 100%; margin: 24px auto 0; padding: 18px 20px 30px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 0.82rem; color: var(--muted);
     }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; }
+    .footer-badge {
+      width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 0.78rem; background: #120e1d;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Modal panel de control */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(5, 7, 12, 0.78); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999;
@@ -155,11 +292,11 @@
     label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     input[type="text"], input[type="password"] {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0d1019; color: var(--text); font-size: 0.92rem; margin-bottom: 14px; outline: none;
+      background: #0d0a16; color: var(--text); font-size: 0.92rem; margin-bottom: 14px; outline: none;
     }
     .check-row {
       display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 10px 12px;
-      border-radius: 10px; background: #0d1019; border: 1px solid var(--border); cursor: pointer;
+      border-radius: 10px; background: #0d0a16; border: 1px solid var(--border); cursor: pointer;
     }
     .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
     .check-row span { font-size: 0.86rem; font-weight: 600; }
@@ -168,13 +305,13 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-live { background: var(--ok); color: #052e16; }
     .btn-off { background: var(--live); color: #fff; }
-    .btn-secondary { background: #1f2436; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary { background: #1f1930; color: var(--text); border: 1px solid var(--border); }
     .preset-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .preset-btn {
       flex: 1; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0e111b; color: var(--text); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      background: #0d0a16; color: var(--text); font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
-    .preset-btn.active { background: rgba(99, 102, 241, 0.2); border-color: var(--accent); color: #c7d2fe; }
+    .preset-btn.active { background: var(--accent-soft); border-color: #a855f7; color: #e9d5ff; }
     .token-toggle {
       background: none; border: none; color: var(--muted); font-size: 0.78rem;
       text-decoration: underline; cursor: pointer; padding: 4px 0;
@@ -196,30 +333,34 @@
         <img src="avatar.jpg" alt="@emygr1984" onerror="this.style.display='none';this.parentElement.textContent='E';" />
       </div>
       <div class="brand-text">
-        <h1>@emygr1984</h1>
+        <h1>EMYGR <span class="accent-year">1984</span></h1>
         <span>Directos de Gaming &amp; Dardos</span>
       </div>
     </div>
-    <button type="button" class="lock-btn" id="openAdminBtn" title="PS5" aria-label="PS5">
-      <img src="ps5_logo.png" alt="PS5" onerror="this.style.display='none';this.parentElement.innerHTML='<svg width=\'22\' height=\'22\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M9.5 4.2v14.1l3.1 1.1V8.4c0-.6.3-.9.8-.7.5.2.7.6.7 1.2v4.3c1.6.8 3.2.4 3.2-1.8 0-2.1-.9-3.2-3.4-4.1L9.5 4.2zm-1.1 11.9l-4.5 1.6c-1.1.4-1.3 1-.3 1.4 1 .3 2.5.2 3.7-.2l1.1-.4v-2.4zm7.4-.2l-2.1.7v2.3l4.9-1.7c1.2-.4 1.4-1.1.3-1.5-1-.3-2.1-.2-3.1.2z\'/></svg>'" />
-    </button>
+    <div class="header-actions">
+      <div class="status-pill-btn" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusBadgeText">OFFLINE</span>
+      </div>
+      <button type="button" class="lock-btn" id="openAdminBtn" title="PS5" aria-label="PS5">
+        <img src="ps5_logo.png" alt="PS5" onerror="this.style.display='none';this.parentElement.innerHTML='<svg width='20' height='20' viewBox='0 0 24 24' fill='currentColor'><path d='M9.5 4.2v14.1l3.1 1.1V8.4c0-.6.3-.9.8-.7.5.2.7.6.7 1.2v4.3c1.6.8 3.2.4 3.2-1.8 0-2.1-.9-3.2-3.4-4.1L9.5 4.2zm-1.1 11.9l-4.5 1.6c-1.1.4-1.3 1-.3 1.4 1 .3 2.5.2 3.7-.2l1.1-.4v-2.4zm7.4-.2l-2.1.7v2.3l4.9-1.7c1.2-.4 1.4-1.1.3-1.5-1-.3-2.1-.2-3.1.2z'/></svg>'" />
+      </button>
+    </div>
   </header>
 
   <main>
-    <section class="status-card" id="statusCard">
-      <div class="badge" id="statusBadge"><span class="dot"></span><span id="statusBadgeText">OFFLINE</span></div>
-      <div id="categoryWrap" style="display:none;"><span class="category-pill" id="categoryText"></span></div>
-      <h2 class="status-title" id="statusTitle">Ahora mismo no estoy en directo</h2>
-      <p class="status-sub" id="statusSub">Próximo directo programado. ¡Síguenos en tus plataformas favoritas para no perderte nada!</p>
-      <div class="countdown" id="countdownBox">
-        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Horas</div></div>
-        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Min</div></div>
-        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Seg</div></div>
+    <div class="live-banner" id="liveBanner">
+      <div>
+        <div class="live-banner-title" id="liveBannerTitle">¡Estamos en directo!</div>
+        <div class="live-banner-meta" id="liveBannerMeta">Categoría · Twitch</div>
       </div>
-    </section>
+      <div class="live-banner-actions">
+        <button type="button" class="btn-toggle-preview" id="togglePreviewBtn">Ocultar preview</button>
+        <a class="btn-watch" id="liveWatchLink" href="https://www.twitch.tv/emygr1984" target="_blank" rel="noopener noreferrer">Ver directo</a>
+      </div>
+    </div>
 
     <section class="preview-wrap" id="previewSection">
-      <h3 class="section-title">Previsualización</h3>
       <div class="preview-card">
         <div class="preview-frame-box">
           <iframe
@@ -238,9 +379,9 @@
       </div>
     </section>
 
-    <section>
+    <section class="hero-links-section">
       <h3 class="section-title">Dónde verme en directo</h3>
-      <div class="platforms" id="platformsGrid">
+      <div class="platforms">
         <a class="platform-card" id="cardTwitch" href="https://www.twitch.tv/emygr1984" target="_blank" rel="noopener noreferrer">
           <div class="platform-name">Twitch</div>
           <div class="platform-handle" id="handleTwitch">@emygr1984</div>
@@ -262,29 +403,124 @@
           <div class="platform-handle" id="handleStarvios">@emygr1984</div>
         </a>
       </div>
-    </section>
 
-    <section class="socials-wrap">
       <h3 class="section-title">Comunidad y redes</h3>
       <div class="socials-grid">
-        <a class="social-card telegram" href="https://t.me/Emygr84" target="_blank" rel="noopener noreferrer">
+        <a class="social-card" href="https://t.me/Emygr84" target="_blank" rel="noopener noreferrer">
           <svg class="social-icon" viewBox="0 0 24 24" fill="#229ed9" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
           <span>Telegram</span>
         </a>
-        <a class="social-card x-net" href="https://x.com/emygr1984x" target="_blank" rel="noopener noreferrer">
+        <a class="social-card" href="https://x.com/emygr1984x" target="_blank" rel="noopener noreferrer">
           <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>X (@emygr1984x)</span>
         </a>
-        <a class="social-card discord" href="https://discord.com/users/emygr1984" target="_blank" rel="noopener noreferrer" title="Añade tu enlace de invitación de servidor si lo prefieres">
+        <a class="social-card" href="https://discord.com/users/emygr1984" target="_blank" rel="noopener noreferrer">
           <svg class="social-icon" viewBox="0 0 24 24" fill="#5865f2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           <span>Discord</span>
         </a>
       </div>
     </section>
+
+    <section class="explore-section">
+      <div class="explore-head">
+        <div>
+          <h2 class="explore-title">Tu próxima noche de juego</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar sesiones">
+          <button type="button" class="filter-tab active" data-filter="all">Todo</button>
+          <button type="button" class="filter-tab" data-filter="live">Directos</button>
+          <button type="button" class="filter-tab" data-filter="games">Juegos</button>
+        </div>
+      </div>
+
+      <div class="night-grid">
+        <div class="session-list" id="sessionList">
+          <button type="button" class="session-row selected" data-type="live" data-session="fc27">
+            <div class="session-thumb purple">
+              <span class="thumb-tag">Próximo</span>
+              <span class="thumb-code">FC27</span>
+              <span class="thumb-sub">PS5</span>
+            </div>
+            <div class="session-body">
+              <div class="session-meta">Directo · Todas las madrugadas · 01:30</div>
+              <div class="session-title">FC27: Construimos el equipo</div>
+              <div class="session-desc">Partidos, retos y decisiones con el chat.</div>
+              <span class="session-arrow">&#8599;</span>
+            </div>
+          </button>
+
+          <button type="button" class="session-row" data-type="games" data-session="gta5">
+            <div class="session-thumb amber">
+              <span class="thumb-tag">En rotación</span>
+              <span class="thumb-code">GTA</span>
+              <span class="thumb-sub">Mundo abierto</span>
+            </div>
+            <div class="session-body">
+              <div class="session-meta">Juego · Sesiones especiales</div>
+              <div class="session-title">GTA V: Noches de caos</div>
+              <div class="session-desc">Misiones, conducción y momentos inesperados.</div>
+              <span class="session-arrow">&#8599;</span>
+            </div>
+          </button>
+
+          <button type="button" class="session-row" data-type="games" data-session="ps5">
+            <div class="session-thumb teal">
+              <span class="thumb-tag">Próximamente</span>
+              <span class="thumb-code">PS5</span>
+              <span class="thumb-sub">El chat elige</span>
+            </div>
+            <div class="session-body">
+              <div class="session-meta">Especial · Fecha por anunciar</div>
+              <div class="session-title">Probamos un juego nuevo</div>
+              <div class="session-desc">Una noche diferente para descubrir juntos.</div>
+              <span class="session-arrow">&#8599;</span>
+            </div>
+          </button>
+        </div>
+
+        <aside class="next-card" aria-label="Siguiente sesión">
+          <div class="next-label">Siguiente sesión</div>
+          <h3 class="next-title" id="nextTitle">FC27: Construimos el equipo</h3>
+          <p class="next-desc" id="nextDesc">Empezamos con una plantilla nueva, jugamos los primeros partidos y dejamos que el chat decida los fichajes.</p>
+          <div class="next-meta">
+            <div class="next-meta-row">
+              <span class="next-meta-key">Cuándo</span>
+              <span class="next-meta-val" id="nextWhen">Madrugadas · 01:30</span>
+            </div>
+            <div class="next-meta-row">
+              <span class="next-meta-key">Plataforma</span>
+              <span class="next-meta-val" id="nextPlatform">PlayStation 5</span>
+            </div>
+            <div class="next-meta-row">
+              <span class="next-meta-key">Modo</span>
+              <span class="next-meta-val" id="nextMode">Con el chat</span>
+            </div>
+          </div>
+          <div class="countdown-inline">
+            <span>Próximo aviso (21:00)</span>
+            <strong id="countdownText">00:00:00</strong>
+          </div>
+          <button type="button" class="reminder-btn" id="reminderBtn">&#10024; Guardar recordatorio</button>
+          <div class="reminder-note" id="reminderNote">Se guardará en este dispositivo.</div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span>© 2026 @emygr1984</span>
+    <div class="footer-brand">
+      <span class="footer-badge">E</span>
+      <span>EMYGR <span style="color:#a855f7;">1984</span></span>
+    </div>
+    <div>Desde Vigo, jugando de madrugada. · Emygr1984 · PS5</div>
+    <div class="footer-links">
+      <a href="https://starvios.com/emygr1984" target="_blank" rel="noopener noreferrer">Starvios</a>
+      <a href="https://www.twitch.tv/emygr1984" target="_blank" rel="noopener noreferrer">Twitch</a>
+      <a href="https://kick.com/emygr1984" target="_blank" rel="noopener noreferrer">Kick</a>
+      <a href="https://www.tiktok.com/@emygr1984" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.youtube.com/@emygr1984" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://t.me/Emygr84" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
   </footer>
 
   <div class="modal-backdrop" id="adminModal" aria-hidden="true">
@@ -313,7 +549,7 @@
         </label>
 
         <label for="titleInput">Título del directo</label>
-        <input type="text" id="titleInput" placeholder="Ej: GTA VI -> FC 27" />
+        <input type="text" id="titleInput" placeholder="Ej: FC27: Construimos el equipo" />
 
         <label for="catInput">Categoría / Juego</label>
         <input type="text" id="catInput" placeholder="Ej: Gaming" />
@@ -343,87 +579,201 @@
     const GH_BRANCH = "main";
     const STATUS_FILE = "status.json";
 
+    const SESSIONS = {
+      fc27: {
+        title: "FC27: Construimos el equipo",
+        desc: "Empezamos con una plantilla nueva, jugamos los primeros partidos y dejamos que el chat decida los fichajes.",
+        when: "Madrugadas · 01:30",
+        platform: "PlayStation 5",
+        mode: "Con el chat"
+      },
+      gta5: {
+        title: "GTA V: Noches de caos",
+        desc: "Misiones, conducción y momentos inesperados con la comunidad en sesiones rotativas.",
+        when: "Sesiones especiales",
+        platform: "PlayStation 5",
+        mode: "Mundo abierto"
+      },
+      ps5: {
+        title: "Probamos un juego nuevo",
+        desc: "Una noche diferente para descubrir títulos nuevos y votar en directo el próximo juego.",
+        when: "Fecha por anunciar",
+        platform: "PlayStation 5",
+        mode: "El chat elige"
+      }
+    };
+
     let currentMode = "gaming";
+    let previewHiddenByUser = false;
+    let selectedSessionKey = "fc27";
     let currentState = {
       live: false,
       mode: "gaming",
-      title: "Ahora mismo no estoy en directo",
+      title: "FC27: Construimos el equipo",
       category: "Gaming",
       withTiktokDardos: false,
       updatedAt: null
     };
 
-    const statusCard = document.getElementById("statusCard");
+    const statusBadge = document.getElementById("statusBadge");
     const statusBadgeText = document.getElementById("statusBadgeText");
-    const categoryWrap = document.getElementById("categoryWrap");
-    const categoryText = document.getElementById("categoryText");
-    const statusTitle = document.getElementById("statusTitle");
-    const statusSub = document.getElementById("statusSub");
-    const countdownBox = document.getElementById("countdownBox");
-
+    const liveBanner = document.getElementById("liveBanner");
+    const liveBannerTitle = document.getElementById("liveBannerTitle");
+    const liveBannerMeta = document.getElementById("liveBannerMeta");
+    const liveWatchLink = document.getElementById("liveWatchLink");
+    const togglePreviewBtn = document.getElementById("togglePreviewBtn");
     const previewSection = document.getElementById("previewSection");
     const twitchPreviewFrame = document.getElementById("twitchPreviewFrame");
     const twitchPreviewLabel = document.getElementById("twitchPreviewLabel");
     const twitchPreviewLink = document.getElementById("twitchPreviewLink");
-
     const cardTwitch = document.getElementById("cardTwitch");
     const handleTwitch = document.getElementById("handleTwitch");
+    const cardKick = document.getElementById("cardKick");
+    const handleKick = document.getElementById("handleKick");
+    const cardYoutube = document.getElementById("cardYoutube");
+    const handleYoutube = document.getElementById("handleYoutube");
     const cardTiktok = document.getElementById("cardTiktok");
+    const handleTiktok = document.getElementById("handleTiktok");
+    const cardStarvios = document.getElementById("cardStarvios");
+    const handleStarvios = document.getElementById("handleStarvios");
+
+    const CHANNEL_PROFILES = {
+      gaming: {
+        twitchHandle: "@emygr1984",
+        twitchUrl: "https://www.twitch.tv/emygr1984",
+        twitchChannel: "emygr1984",
+        kick: { visible: true, handle: "@emygr1984", url: "https://kick.com/emygr1984" },
+        youtube: { visible: true, handle: "@emygr1984", url: "https://www.youtube.com/@emygr1984" },
+        tiktok: { visible: true, handle: "@emygr1984", url: "https://www.tiktok.com/@emygr1984" },
+        starvios: { visible: true, handle: "@emygr1984", url: "https://starvios.com/emygr1984" }
+      },
+      dardos: {
+        twitchHandle: "@encuentroracarsa",
+        twitchUrl: "https://www.twitch.tv/encuentroracarsa",
+        twitchChannel: "encuentroracarsa",
+        kick: { visible: true, handle: "@encuentroracarsa", url: "https://kick.com/encuentroracarsa" },
+        youtube: { visible: true, handle: "@encuentroracarsa", url: "https://www.youtube.com/@encuentroracarsa" },
+        tiktok: { visible: true, handle: "@emygr1984", url: "https://www.tiktok.com/@emygr1984" },
+        starvios: { visible: false, handle: "@emygr1984", url: "https://starvios.com/emygr1984" }
+      }
+    };
 
     function applyPlatformMode(mode, withTiktokDardos, isLive) {
-      const channel = mode === "dardos" ? "encuentroracarsa" : "emygr1984";
-      cardTwitch.href = "https://www.twitch.tv/" + channel;
-      handleTwitch.textContent = "@" + channel;
+      const profile = CHANNEL_PROFILES[mode] || CHANNEL_PROFILES.gaming;
 
+      cardTwitch.href = profile.twitchUrl;
+      handleTwitch.textContent = profile.twitchHandle;
+      liveWatchLink.href = profile.twitchUrl;
+      twitchPreviewLabel.textContent = "Twitch · " + profile.twitchHandle;
+      twitchPreviewLink.href = profile.twitchUrl;
+
+      if (cardKick) {
+        cardKick.style.display = profile.kick.visible ? "flex" : "none";
+        cardKick.href = profile.kick.url;
+        if (handleKick) handleKick.textContent = profile.kick.handle;
+      }
+      if (cardYoutube) {
+        cardYoutube.style.display = profile.youtube.visible ? "flex" : "none";
+        cardYoutube.href = profile.youtube.url;
+        if (handleYoutube) handleYoutube.textContent = profile.youtube.handle;
+      }
       if (cardTiktok) {
-        cardTiktok.style.display = (mode === "dardos" && !withTiktokDardos) ? "none" : "flex";
+        const showTiktok = mode === "dardos" ? !!withTiktokDardos : profile.tiktok.visible;
+        cardTiktok.style.display = showTiktok ? "flex" : "none";
+        cardTiktok.href = profile.tiktok.url;
+        if (handleTiktok) handleTiktok.textContent = profile.tiktok.handle;
+      }
+      if (cardStarvios) {
+        cardStarvios.style.display = profile.starvios.visible ? "flex" : "none";
+        cardStarvios.href = profile.starvios.url;
+        if (handleStarvios) handleStarvios.textContent = profile.starvios.handle;
       }
 
       if (isLive) {
-        previewSection.classList.add("visible");
-        const parentHost = window.location.hostname || "emygr1984.github.io";
-        const nextSrc =
-          "https://player.twitch.tv/?channel=" +
-          encodeURIComponent(channel) +
-          "&parent=" +
-          encodeURIComponent(parentHost) +
-          "&muted=true";
-        if (twitchPreviewFrame.src !== nextSrc) {
-          twitchPreviewFrame.src = nextSrc;
+        liveBanner.classList.add("visible");
+        liveBannerTitle.textContent = currentState.title || "¡Estamos en directo!";
+        liveBannerMeta.textContent = (currentState.category || "Directo") + " · Twitch " + profile.twitchHandle;
+        if (!previewHiddenByUser) {
+          previewSection.classList.add("visible");
+          const parentHost = window.location.hostname || "emygr1984.github.io";
+          const nextSrc = "https://player.twitch.tv/?channel=" + encodeURIComponent(profile.twitchChannel) + "&parent=" + encodeURIComponent(parentHost) + "&muted=true";
+          if (twitchPreviewFrame.src !== nextSrc) twitchPreviewFrame.src = nextSrc;
         }
-        twitchPreviewLabel.textContent = "Twitch · @" + channel;
-        twitchPreviewLink.href = "https://www.twitch.tv/" + channel;
       } else {
+        liveBanner.classList.remove("visible");
         previewSection.classList.remove("visible");
-        if (twitchPreviewFrame.src !== "") {
-          twitchPreviewFrame.src = "";
-        }
+        previewHiddenByUser = false;
+        togglePreviewBtn.textContent = "Ocultar preview";
+        if (twitchPreviewFrame.src !== "") twitchPreviewFrame.src = "";
       }
     }
 
     function renderState(state) {
       currentState = Object.assign({}, currentState, state);
       currentMode = currentState.mode === "dardos" ? "dardos" : "gaming";
-
       if (currentState.live) {
-        statusCard.classList.add("is-live");
+        statusBadge.classList.add("is-live");
         statusBadgeText.textContent = "EN DIRECTO";
-        categoryWrap.style.display = currentState.category ? "block" : "none";
-        categoryText.textContent = currentState.category || "";
-        statusTitle.textContent = currentState.title || "¡Estamos en directo!";
-        statusSub.textContent = "Pulsa en tu plataforma favorita o míralo directamente aquí abajo.";
-        countdownBox.style.display = "none";
       } else {
-        statusCard.classList.remove("is-live");
+        statusBadge.classList.remove("is-live");
         statusBadgeText.textContent = "OFFLINE";
-        categoryWrap.style.display = "none";
-        statusTitle.textContent = "Ahora mismo no estoy en directo";
-        statusSub.textContent = "Próximo directo programado. ¡Síguenos en tus plataformas favoritas para no perderte nada!";
-        countdownBox.style.display = "inline-flex";
       }
-
       applyPlatformMode(currentMode, !!currentState.withTiktokDardos, !!currentState.live);
     }
+
+    togglePreviewBtn.addEventListener("click", () => {
+      previewHiddenByUser = !previewHiddenByUser;
+      togglePreviewBtn.textContent = previewHiddenByUser ? "Mostrar preview" : "Ocultar preview";
+      applyPlatformMode(currentMode, !!currentState.withTiktokDardos, !!currentState.live);
+    });
+
+    // Pestañas Todo / Directos / Juegos
+    document.querySelectorAll(".filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".session-row").forEach((row) => {
+          const type = row.dataset.type;
+          const show = filter === "all" || filter === type;
+          row.classList.toggle("hidden-tab", !show);
+        });
+      });
+    });
+
+    // Selección de sesión para "Siguiente sesión"
+    const reminderBtn = document.getElementById("reminderBtn");
+    const reminderNote = document.getElementById("reminderNote");
+
+    function syncReminderUI() {
+      const saved = JSON.parse(localStorage.getItem("emygr_reminders") || "{}");
+      const isSaved = !!saved[selectedSessionKey];
+      reminderBtn.classList.toggle("saved", isSaved);
+      reminderBtn.textContent = isSaved ? "✓ Recordatorio guardado" : "✨ Guardar recordatorio";
+      reminderNote.textContent = isSaved ? "Te avisaremos en este dispositivo." : "Se guardará en este dispositivo.";
+    }
+
+    document.querySelectorAll(".session-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        selectedSessionKey = row.dataset.session;
+        document.querySelectorAll(".session-row").forEach((r) => r.classList.toggle("selected", r === row));
+        const info = SESSIONS[selectedSessionKey];
+        if (info) {
+          document.getElementById("nextTitle").textContent = info.title;
+          document.getElementById("nextDesc").textContent = info.desc;
+          document.getElementById("nextWhen").textContent = info.when;
+          document.getElementById("nextPlatform").textContent = info.platform;
+          document.getElementById("nextMode").textContent = info.mode;
+        }
+        syncReminderUI();
+      });
+    });
+
+    reminderBtn.addEventListener("click", () => {
+      const saved = JSON.parse(localStorage.getItem("emygr_reminders") || "{}");
+      saved[selectedSessionKey] = !saved[selectedSessionKey];
+      localStorage.setItem("emygr_reminders", JSON.stringify(saved));
+      syncReminderUI();
+    });
 
     async function loadStatus() {
       try {
@@ -443,14 +793,13 @@
       target.setHours(21, 0, 0, 0);
       if (now >= target) target.setDate(target.getDate() + 1);
       const diff = Math.max(0, target - now);
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("countdownText").textContent = `${h}:${m}:${s}`;
     }
 
+    // Panel de control
     const adminModal = document.getElementById("adminModal");
     const openAdminBtn = document.getElementById("openAdminBtn");
     const closeAdminBtn = document.getElementById("closeAdminBtn");
@@ -499,10 +848,10 @@
       modeDardosBtn.classList.toggle("active", mode === "dardos");
       tiktokDardosWrap.style.display = mode === "dardos" ? "flex" : "none";
       if (mode === "dardos") {
-        if (!titleInput.value || titleInput.value.includes("GTA")) titleInput.value = "Liga de Dardos en directo";
+        if (!titleInput.value || titleInput.value.includes("FC27")) titleInput.value = "Liga de Dardos en directo";
         catInput.value = "Dardos";
       } else {
-        if (!titleInput.value || titleInput.value.includes("Dardos")) titleInput.value = "GTA VI -> FC 27";
+        if (!titleInput.value || titleInput.value.includes("Dardos")) titleInput.value = "FC27: Construimos el equipo";
         catInput.value = "Gaming";
       }
     }
@@ -517,7 +866,7 @@
         pinStep.style.display = "none";
         controlStep.style.display = "block";
         setAdminModeUI(currentState.mode || "gaming");
-        titleInput.value = currentState.title || (currentMode === "dardos" ? "Liga de Dardos en directo" : "GTA VI -> FC 27");
+        titleInput.value = currentState.title || (currentMode === "dardos" ? "Liga de Dardos en directo" : "FC27: Construimos el equipo");
         catInput.value = currentState.category || (currentMode === "dardos" ? "Dardos" : "Gaming");
         tiktokDardosCheck.checked = !!currentState.withTiktokDardos;
         ghTokenInput.value = localStorage.getItem("emygr_gh_token") || "";
@@ -546,7 +895,7 @@
       renderState(newState);
       const token = localStorage.getItem("emygr_gh_token") || ghTokenInput.value.trim();
       if (!token) {
-        showMsg("Actualizado en pantalla. Guarda tu token de GitHub para que se publique en la web.", true);
+        showMsg("Actualizado en pantalla. Guarda tu token de GitHub para publicarlo.", true);
         return;
       }
       showMsg("Guardando en GitHub...", false);
@@ -575,7 +924,7 @@
           })
         });
         if (!putRes.ok) throw new Error("HTTP " + putRes.status);
-        showMsg("¡Publicado en GitHub! Puede tardar unos segundos en verse.", false);
+        showMsg("¡Publicado en GitHub!", false);
       } catch (err) {
         showMsg("Error al guardar en GitHub: " + err.message, true);
       }
@@ -585,7 +934,7 @@
       publishStatus({
         live: true,
         mode: currentMode,
-        title: titleInput.value.trim() || (currentMode === "dardos" ? "Liga de Dardos en directo" : "GTA VI -> FC 27"),
+        title: titleInput.value.trim() || (currentMode === "dardos" ? "Liga de Dardos en directo" : "FC27: Construimos el equipo"),
         category: catInput.value.trim() || (currentMode === "dardos" ? "Dardos" : "Gaming"),
         withTiktokDardos: tiktokDardosCheck.checked,
         updatedAt: new Date().toISOString()
@@ -596,13 +945,14 @@
       publishStatus({
         live: false,
         mode: currentMode,
-        title: "Ahora mismo no estoy en directo",
+        title: "FC27: Construimos el equipo",
         category: catInput.value.trim() || "Gaming",
         withTiktokDardos: false,
         updatedAt: new Date().toISOString()
       });
     });
 
+    syncReminderUI();
     loadStatus();
     updateCountdown();
     setInterval(updateCountdown, 1000);
